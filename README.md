@@ -128,8 +128,35 @@ The API was tested using the browser and PowerShell.
 
 ## Screenshots
 
-Testing screenshots are stored in the `screenshots/`
-directory.
+### 1. Server Start
+![Server](screenshots/1-server.png)
+
+### 2. GET All Profiles
+![GET All](screenshots/2-get-all.png)
+
+### 3. GET Profile by ID
+![GET One](screenshots/3-get-one.png)
+
+### 4. Create Profile
+![POST](screenshots/4-post.png)
+
+### 5. Update Profile
+![PUT](screenshots/5-put.png)
+
+### 6. Delete Profile
+![DELETE](screenshots/6-delete.png)
+
+### 7. Validation Error (400)
+![Validation](screenshots/7-400.png)
+
+### 8. Profile Not Found (404)
+![Not Found](screenshots/8-404.png)
+
+### 9. Database Verification
+![Database](screenshots/9-database.png)
+
+### 10. Git Commit
+![Git](screenshots/10-git-commit.png)
 
 ## Conclusion
 
