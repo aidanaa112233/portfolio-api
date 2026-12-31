@@ -1,9 +1,21 @@
 const pool = require('../config/db');
 
-async function getAll() {
+async function getAll(title) {
+  if (title) {
+    const result = await pool.query(
+      `SELECT * FROM profiles
+       WHERE professional_title ILIKE $1
+       ORDER BY id`,
+      [`%${title}%`]
+    );
+
+    return result.rows;
+  }
+
   const result = await pool.query(
     'SELECT * FROM profiles ORDER BY id'
   );
+
   return result.rows;
 }
 

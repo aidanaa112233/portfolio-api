@@ -4,8 +4,7 @@ function validateProfile(req, res, next) {
   const fields = [
     'name',
     'email',
-    'professional_title',
-    'bio'
+    'professional_title'
   ];
 
   for (const field of fields) {
@@ -21,7 +20,7 @@ function validateProfile(req, res, next) {
 
   if (!emailRegex.test(body.email)) {
     return res.status(400).json({
-      error: 'Email is not valid'
+      error: 'Invalid email format'
     });
   }
 
@@ -30,6 +29,14 @@ function validateProfile(req, res, next) {
     body.professional_title.length > 100) {
     return res.status(400).json({
       error: 'Field length exceeds allowed limit'
+    });
+  }
+
+  if (body.bio !== undefined &&
+    body.bio !== null &&
+    typeof body.bio !== 'string') {
+    return res.status(400).json({
+      error: 'Bio must be a string'
     });
   }
 
